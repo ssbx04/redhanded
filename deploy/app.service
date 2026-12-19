@@ -1,0 +1,43 @@
+# Hardened systemd unit. Copy to /etc/systemd/system/app.service and adjust paths/user.
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin app   (or run deploy/setup-vm.sh)
+#   code in /opt/app (root-owned), data in /var/lib/app (app-owned), secrets in /etc/app.env (chmod 600 root)
+# Then: sudo systemctl daemon-reload && sudo systemctl enable --now app
+[Unit]
+Description=Hardened web app
+After=network.target
+
+[Service]
+User=app
+Group=app
+WorkingDirectory=/opt/app
+EnvironmentFile=/etc/app.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/app/src/server.js
+Restart=on-failure
+RestartSec=2
+UMask=0077
+
+# --- Sandboxing (see `man systemd.exec`). If the app is compromised, this limits the blast radius. ---
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/app          # the ONLY place the service may write
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=               # no Linux capabilities at all
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# NOTE: do NOT add MemoryDenyWriteExecute=true -- it breaks Node's V8 JIT and the app won't start.
+
+[Install]
+WantedBy=multi-user.target

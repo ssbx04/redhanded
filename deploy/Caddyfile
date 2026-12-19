@@ -1,0 +1,12 @@
+# Caddy gives you automatic HTTPS (Let's Encrypt) and a clean reverse proxy in ~5 lines.
+# The app binds 127.0.0.1 only, so it is never reachable except through Caddy.
+# Put your real domain below, point its DNS at the server, then: sudo systemctl reload caddy
+
+your.domain.example {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000
+    header -Server
+}
+
+# The app sets its own Content-Security-Policy and security headers, so nothing else is needed here.
+# If you prefer Caddy to own the headers, move them here and remove the onRequest hook in server.js.
