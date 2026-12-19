@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Red-handed</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/human.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <span class="brand">red<span>handed</span></span>
+    <span class="who" id="who"></span>
+  </header>
+
+  <main class="wrap">
+    <section id="login">
+      <h1>Entre ton code</h1>
+      <p class="muted">Un code d'invitation est créé par l'administrateur. (Démo : crée-en via l'admin, voir le README.)</p>
+      <form id="loginForm" class="stack" autocomplete="off">
+        <input type="text" id="code" placeholder="XXXX-XXXX-XXXX" maxlength="64" required>
+        <button type="submit">Entrer</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+    </section>
+
+    <section id="app" class="hidden">
+      <nav class="tabs">
+        <button id="tabChal" class="on" type="button">Énigme</button>
+        <button id="tabBoard" type="button">Classement</button>
+        <span class="score" id="score"></span>
+      </nav>
+
+      <div id="challenge">
+        <div class="statement" id="statement"></div>
+        <form id="answerForm" class="answer" autocomplete="off">
+          <input type="text" id="answer" placeholder="Ta réponse" maxlength="300" required>
+          <button type="submit">Valider</button>
+        </form>
+        <p class="msg" id="msg"></p>
+      </div>
+
+      <div id="board" class="hidden">
+        <table><thead><tr><th>#</th><th>Pseudo</th><th>Points</th></tr></thead><tbody id="boardBody"></tbody></table>
+        <p class="muted" id="boardNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="locked" class="locked hidden">
+    <div>
+      <h2>Accès suspendu</h2>
+      <p>Une activité anormale a été repérée. L'accès est bloqué quelques minutes.</p>
+      <div class="big" id="lockCountdown">--:--</div>
+    </div>
+  </div>
+</body>
+</html>
