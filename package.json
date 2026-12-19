@@ -1,0 +1,20 @@
+{
+  "name": "redhanded",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A hardened, cheat-resistant web-app boilerplate: Fastify + strict CSP, CSRF, Turnstile, rate-limiting, per-user content, server-side anti-automation signals, and a locked-down systemd/Caddy deployment.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "COOKIE_SECURE=0 node --disable-warning=ExperimentalWarning src/server.js",
+    "load": "node scripts/load.mjs"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/rate-limit": "^10.2.2",
+    "@fastify/static": "^8.0.4",
+    "fastify": "^5.2.1"
+  }
+}
